@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Offseason 12-Week Program | Performance Bacon</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600;700&family=Source+Sans+3:ital,wght@0,400;0,600;1,400&family=Roboto+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --page:#ffffff;      /* the guide's actual page color is white, not off-white */
+    --paper:#f4f3f0;     /* warm off-white — used for card/callout blocks ON the white page */
+    --ink:#1a1a1a;       /* primary text */
+    --dark:#0d0d12;      /* near-black used for dark bands/table headers in the guide */
+    --cover:#000000;     /* true black — the guide's cover page */
+    --dark2:#19191f;     /* slightly-lifted dark, for cards on dark bands */
+    --on-dark:#b4b2a9;   /* warm light-grey body text on dark backgrounds, per the cover page */
+    --accent-lt:#1a1a1a; /* accent on light backgrounds — pure ink, matches the mono logo/photo */
+    --accent-dk:#ffffff; /* accent on dark backgrounds — pure white, matches the mono logo/photo */
+    --grey:#7a786f;      /* warm grey used for secondary copy in the guide */
+    --line:#d8d6d0;      /* hairline border color from the guide */
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  body{
+    font-family:'Source Sans 3', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    background:var(--page);
+    color:var(--ink);
+    line-height:1.55;
+  }
+  .wrap{max-width:920px;margin:0 auto;padding:0 24px;}
+  a{color:inherit;}
+  h1,h2,h3,.nm,.price-card h3,footer .brand{
+    font-family:'Oswald', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+    text-transform:uppercase;
+  }
+
+  /* HERO */
+  .hero{
+    background:var(--cover);
+    color:var(--on-dark);
+    padding:90px 0 70px;
+    text-align:center;
+  }
+  .kicker{
+    font-family:'Roboto Mono', monospace;
+    text-transform:uppercase;
+    letter-spacing:.18em;
+    font-size:12px;
+    color:var(--accent-dk);
+    font-weight:700;
+    margin-bottom:18px;
+  }
+  h1{
+    font-size:46px;
+    font-weight:600;
+    letter-spacing:.01em;
+    line-height:1.15;
+    margin-bottom:22px;
+    text-transform:none;
+    color:#ffffff;       /* the guide reserves true white for emphasis copy on its black cover */
+  }
+  .sub{
+    font-size:19px;
+    color:var(--on-dark);
+    max-width:620px;
+    margin:0 auto 34px;
+  }
+  .btn{
+    display:inline-block;
+    background:#ffffff;
+    color:var(--ink);
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    font-weight:600;
+    text-decoration:none;
+    padding:16px 38px;
+    border-radius:3px;
+    font-size:15px;
+  }
+  .btn-ghost{
+    display:inline-block;
+    border:1px solid #3a3a3e;
+    color:var(--on-dark);
+    font-family:'Oswald', sans-serif;
+    text-transform:uppercase;
+    letter-spacing:.04em;
+    text-decoration:none;
+    padding:15px 34px;
+    border-radius:3px;
+    font-size:14px;
+    margin-left:12px;
+  }
+
+  /* SECTION HEADERS */
+  section{padding:64px 0;}
+  h2{
+    font-size:30px;
+    font-weight:600;
+    letter-spacing:.005em;
+    margin-bottom:14px;
+  }
+  .lead{font-size:17px;color:var(--grey);max-width:640px;margin-bottom:36px;}
+
+  /* PROBLEM */
+  .problem{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .pain-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+  .pain{
+    background:var(--paper);
+    border:1px solid var(--line);
+    border-radius:8px;
+    padding:26px 22px;
+    border-top:3px solid var(--accent-lt);
+  }
+  .pain .tag{font-family:'Roboto Mono', monospace;font-size:12px;text-transform:uppercase;letter-spacing:.12em;color:var(--accent-lt);font-weight:700;margin-bottom:10px;}
+  .pain h3{font-family:'Oswald', sans-serif;text-transform:none;font-weight:600;font-size:18px;margin-bottom:8px;}
+  .pain p{font-size:15px;color:var(--grey);}
+
+  /* WHAT'S INSIDE */
+  .inside-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;}
+  .feature{
+    border-left:3px solid var(--accent-lt);
+    padding:6px 0 6px 20px;
+  }
+  .feature h3{font-family:'Oswald', sans-serif;text-transform:none;font-weight:600;font-size:17px;margin-bottom:6px;}
+  .feature p{font-size:15px;color:var(--grey);}
+
+  .phase-bar{
+    display:flex;
+    border:1px solid var(--line);
+    border-radius:6px;
+    overflow:hidden;
+    margin-top:38px;
+  }
+  .phase{
+    flex:1;
+    padding:20px;
+    text-align:center;
+    background:var(--dark);
+    color:#ffffff;
+    border-right:1px solid #2a2a30;
+    border-bottom:2px solid var(--accent-dk);
+  }
+  .phase:last-child{border-right:none;}
+  .phase .wk{font-family:'Roboto Mono', monospace;font-size:11px;letter-spacing:.12em;text-transform:uppercase;color:var(--on-dark);margin-bottom:6px;}
+  .phase .nm{font-size:20px;font-weight:600;}
+
+  /* WHO FOR */
+  .who{background:#fff;border-top:1px solid var(--line);border-bottom:1px solid var(--line);}
+  .who-grid{display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  .who-grid h3{font-family:'Roboto Mono', monospace;font-size:14px;text-transform:uppercase;letter-spacing:.1em;margin-bottom:12px;color:var(--accent-lt);font-weight:700;}
+  .who-grid ul{padding-left:20px;color:var(--grey);font-size:15px;}
+  .who-grid li{margin-bottom:8px;}
+
+  /* PRICING / CTA */
+  .offer{
+    background:var(--cover);
+    color:#ffffff;
+    text-align:center;
+  }
+  .price-card{
+    background:var(--dark2);
+    border:1px solid #2c2c33;
+    border-radius:10px;
+    padding:42px 36px;
+    max-width:480px;
+    margin:0 auto;
+    border-top:3px solid var(--accent-dk);
+  }
+  .price-card .badge{
+    display:inline-block;
+    background:#ffffff;
+    color:var(--ink);
+    font-family:'Roboto Mono', monospace;
+    font-size:11px;
+    font-weight:700;
+    letter-spacing:.1em;
+    text-transform:uppercase;
+    padding:6px 14px;
+    border-radius:20px;
+    margin-bottom:18px;
+  }
+  .price-card h3{font-size:23px;font-weight:600;margin-bottom:10px;color:#ffffff;}
+  .price-card p{color:var(--on-dark);font-size:15px;margin-bottom:26px;}
+  .price-card .btn{width:100%;}
+  .fine{font-family:'Roboto Mono', monospace;font-size:12px;color:#8a8a82;margin-top:16px;line-height:1.6;}
+
+  /* FAQ */
+  .faq{background:#fff;border-top:1px solid var(--line);}
+  .qa{border-bottom:1px solid var(--line);padding:22px 0;}
+  .qa h3{font-family:'Oswald', sans-serif;text-transform:none;font-weight:600;font-size:17px;margin-bottom:8px;}
+  .qa p{font-size:15px;color:var(--grey);}
+
+  footer{
+    background:var(--cover);
+    color:var(--on-dark);
+    text-align:center;
+    padding:34px 0;
+    font-size:13px;
+  }
+  footer .brand{color:#ffffff;font-weight:600;letter-spacing:.12em;margin-bottom:6px;font-size:15px;}
+
+  @media (max-width:720px){
+    h1{font-size:32px;}
+    .pain-grid, .inside-grid, .who-grid{grid-template-columns:1fr;}
+    .phase-bar{flex-direction:column;}
+    .phase{border-right:none;border-bottom:1px solid #2a2a30;}
+    .phase:last-child{border-bottom:none;}
+    .btn-ghost{display:block;margin:14px auto 0;width:fit-content;}
+  }
+</style>
+</head>
+<body>
+
+  <!-- HERO -->
+  <div class="hero">
+    <div class="wrap">
+      <div class="kicker">Performance Bacon &middot; Offseason Training</div>
+      <h1>A real offseason program —<br>built like a coach would build it,<br>laid out so you can just follow it.</h1>
+      <p class="sub">12 weeks. Three phases. Built-in intensity guidance and weekly progression — so you walk into preseason faster, stronger, and ahead of everyone who spent the offseason guessing.</p>
+      <a href="Performance_Bacon_Program_PREVIEW.pdf" download class="btn">Get the Program (Free Preview)</a>
+      <a href="#inside" class="btn-ghost">See what's inside</a>
+    </div>
+  </div>
+
+  <!-- PROBLEM -->
+  <section class="problem">
+    <div class="wrap">
+      <h2>Most athletes don't lose their offseason to laziness.</h2>
+      <p class="lead">They lose it to training wrong — random sessions, no sense of how hard to push, and zero planned recovery until the body forces one on you.</p>
+      <div class="pain-grid">
+        <div class="pain">
+          <div class="tag">Problem 01</div>
+          <h3>No structure</h3>
+          <p>Workouts pulled from wherever, with no sense of how one week should build on the last.</p>
+        </div>
+        <div class="pain">
+          <div class="tag">Problem 02</div>
+          <h3>No intensity guide</h3>
+          <p>Either grinding every session — and showing up to preseason fried — or never pushing hard enough to actually adapt.</p>
+        </div>
+        <div class="pain">
+          <div class="tag">Problem 03</div>
+          <h3>No deload</h3>
+          <p>Weeks of hard training with no planned recovery, until the body takes one for you — usually at the worst time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT'S INSIDE -->
+  <section id="inside">
+    <div class="wrap">
+      <h2>What's actually inside</h2>
+      <p class="lead">Not just "more work." The right work, in the right order, at the right intensity — building toward the season instead of just filling time before it.</p>
+      <div class="inside-grid">
+        <div class="feature">
+          <h3>Phased 12-week structure</h3>
+          <p>Foundation &rarr; Ascent &rarr; Peak — each phase builds deliberately on the last, ending right where preseason begins.</p>
+        </div>
+        <div class="feature">
+          <h3>RPE-based prescriptions</h3>
+          <p>Every session tells you how hard to push, not just what to do — so you train at the right intensity for where you are that week.</p>
+        </div>
+        <div class="feature">
+          <h3>Weekly progression &amp; deload tables</h3>
+          <p>See exactly how load and volume shift week to week, including planned deloads built into the calendar — not left to chance.</p>
+        </div>
+        <div class="feature">
+          <h3>Clickable video demos</h3>
+          <p>Every exercise name links to a quick demo (under a minute) — so you're never guessing how a movement should look.</p>
+        </div>
+      </div>
+
+      <div class="phase-bar">
+        <div class="phase"><div class="wk">Weeks 1&ndash;4</div><div class="nm">Foundation</div></div>
+        <div class="phase"><div class="wk">Weeks 5&ndash;8</div><div class="nm">Ascent</div></div>
+        <div class="phase"><div class="wk">Weeks 9&ndash;12</div><div class="nm">Peak</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- WHO IT'S FOR -->
+  <section class="who">
+    <div class="wrap">
+      <h2>Who this is for</h2>
+      <div class="who-grid">
+        <div>
+          <h3>This is for you if…</h3>
+          <ul>
+            <li>You're a field/court-sport athlete training on your own (or with a club) before the season starts.</li>
+            <li>You want a plan that tells you exactly what to do each week — and how hard to push.</li>
+            <li>You're a parent looking for real structure for your athlete instead of random workouts off the internet.</li>
+            <li>Your season kicks off in the next couple of months and you want to walk in ready, not rusty.</li>
+          </ul>
+        </div>
+        <div>
+          <h3>This isn't for you if…</h3>
+          <ul>
+            <li>You're already following a structured program from a coach you trust.</li>
+            <li>You're looking for a one-size-fits-all workout with no progression or intensity guidance.</li>
+            <li>You want something to skim once and never open again — this is a 12-week follow-along plan.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- OFFER -->
+  <section class="offer" id="offer">
+    <div class="wrap">
+      <h2>Get the 12-Week Offseason Program</h2>
+      <p class="lead" style="color:var(--on-dark);margin-left:auto;margin-right:auto;text-align:center;">Everything above, laid out week by week — ready to start as soon as you open it.</p>
+      <div class="price-card">
+        <span class="badge">Founding Cohort</span>
+        <h3>12-Week Speed, Strength &amp; Power Program</h3>
+        <p>Phased structure &middot; RPE prescriptions &middot; weekly progression &amp; deload tables &middot; clickable video demos for every lift</p>
+        <a href="https://foractive.app.link/IP0f3DulN3b" class="btn">Reserve Your Copy</a>
+        <div class="fine">Link goes to your Foractive checkout page.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section class="faq">
+    <div class="wrap">
+      <h2>Questions before you start</h2>
+      <div class="qa">
+        <h3>What sport is this built for?</h3>
+        <p>It's built field/court-sport first (soccer especially), but the structure — phased blocks, RPE-based intensity, planned progression and deload — applies to any athlete preparing for a season that demands speed, strength, and power.</p>
+      </div>
+      <div class="qa">
+        <h3>What level is it for?</h3>
+        <p>Middle-school through college-age athletes training independently or alongside a club program. If you can commit to following a structured plan, this is built for you.</p>
+      </div>
+      <div class="qa">
+        <h3>Do I need a gym?</h3>
+        <p>The program is built around standard strength and speed equipment found in most gyms or school weight rooms. (Add your specific equipment notes here before publishing.)</p>
+      </div>
+      <div class="qa">
+        <h3>How is this different from a free program online?</h3>
+        <p>Most free programs tell you <em>what</em> to do. This tells you <em>how hard</em> to push and <em>how to adjust</em> week to week — with the progression and recovery built in, plus video demos so you're never guessing on form.</p>
+      </div>
+      <div class="qa">
+        <h3>When does it start?</h3>
+        <p>As soon as you get it — it's a follow-along plan, so you can start your 12 weeks whenever your calendar lines up best with the start of your season.</p>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <div class="wrap">
+      <div class="brand">PERFORMANCE BACON</div>
+      <div>Soccer-first strength &amp; conditioning, built for athletes who want to walk into the season ready.</div>
+    </div>
+  </footer>
+
+</body>
+</html>
